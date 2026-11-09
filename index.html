@@ -2,348 +2,516 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản Lý Bếp Than Tổ Ong</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🔥 Bếp Than Tổ Ong — Quản Lý Dây Chuyền Tiếp Sức</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #1e1e2e;
-            --card-bg: #2b2b3d;
-            --text-color: #e0e0e0;
-            --accent-orange: #ff7675;
-            --accent-blue: #74b9ff;
-            --accent-green: #55efc4;
-            --border-color: #44445a;
+            --bg: #1e1e1e;
+            --card-bg: #2d2d2d;
+            --panel-bg: #252526;
+            --text: #f4f4f4;
+            --text-muted: #aaa;
+            --primary: #007acc;
+            --accent: #e74c3c;
+            --warning: #f39c12;
+            --success: #27ae60;
+            --cyan: #00ffcc;
         }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+        * {
             margin: 0;
-            padding: 12px;
-        }
-
-        h2 {
-            text-align: center;
-            color: var(--accent-orange);
-            font-size: 20px;
-            margin-top: 5px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 12px;
-        }
-
-        .card-title {
-            font-weight: bold;
-            font-size: 15px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 6px;
-            margin-bottom: 10px;
-        }
-
-        label {
-            display: block;
-            margin-top: 8px;
-            font-size: 13px;
-        }
-
-        input, select, button {
-            width: 100%;
-            padding: 8px;
-            margin-top: 4px;
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-            background-color: #181825;
-            color: white;
+            padding: 0;
             box-sizing: border-box;
-            font-size: 14px;
+            -webkit-tap-highlight-color: transparent;
         }
-
-        button {
-            background-color: #0984e3;
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 10px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--panel-bg);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+            border: 2px solid var(--warning);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #2c3e50, #1e1e1e);
+            border-radius: 8px;
+            border-bottom: 3px solid var(--accent);
+        }
+        header h1 {
+            color: var(--warning);
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        header p {
+            color: var(--cyan);
+            font-size: 14px;
+            font-style: italic;
+        }
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .toolbar-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            color: var(--text);
             border: none;
+            padding: 12px 20px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 10px;
+            border-radius: 6px 6px 0 0;
+            flex: 1;
+            transition: 0.3s;
         }
-
-        button.btn-danger { background-color: #d63031; }
-        button.btn-success { background-color: #00b894; }
-        button.btn-warning { background-color: #e17055; }
-
-        .status-box {
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.4);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        /* Buttons */
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-weight: bold;
             font-size: 14px;
-            line-height: 1.6;
+            transition: 0.2s;
+            color: white;
         }
+        button:hover { opacity: 0.9; }
+        .btn-primary { background: var(--primary); }
+        .btn-success { background: var(--success); }
+        .btn-warning { background: var(--warning); color: #111; }
+        .btn-danger { background: var(--accent); }
+        .btn-dark { background: #3a3a3c; }
 
-        .status-highlight {
-            color: var(--accent-orange);
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-        /* Styles cho các bảng 10 ô */
-        .grid-10 {
+        /* Row item card */
+        .row-item {
+            background: var(--card-bg);
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
-            margin-top: 8px;
+            grid-template-columns: 50px 2fr 1fr 1fr 1fr 1.5fr auto;
+            gap: 8px;
+            align-items: center;
         }
-
-        .grid-10 input {
-            text-align: center;
-            padding: 6px 2px;
-            font-size: 13px;
+        @media (max-width: 900px) {
+            .row-item {
+                grid-template-columns: 1fr 1fr;
+            }
         }
-
-        .summary-text {
-            margin-top: 8px;
+        .row-index {
             font-weight: bold;
-            font-size: 13px;
-            color: var(--accent-green);
+            color: var(--cyan);
+            font-size: 16px;
+            text-align: center;
         }
-
-        .remind-text {
-            font-size: 12px;
-            color: #ffeaa7;
-            margin-top: 4px;
-        }
-
-        .history-list {
-            max-height: 150px;
-            overflow-y: auto;
-            font-size: 12px;
-            background: #181825;
-            padding: 6px;
+        .form-control, select, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            background: var(--bg);
+            border: 1px solid #666;
+            color: var(--text);
             border-radius: 4px;
+            font-size: 14px;
         }
-
-        .history-item {
-            padding: 4px;
-            border-bottom: 1px solid #333;
+        .timer-display {
+            font-family: Consolas, monospace;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--cyan);
+            background: var(--bg);
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #444;
+        }
+        /* Summary Tab Styles */
+        .summary-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 6px solid var(--primary);
+        }
+        .summary-card h3 {
+            color: var(--cyan);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .stat-line {
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 8px;
+        }
+        .clock-big {
+            font-family: Consolas, monospace;
+            font-size: 36px;
+            color: var(--accent);
+            text-align: center;
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 2px dashed #555;
         }
     </style>
 </head>
 <body>
 
-    <h2>🔥 BẾP THAN TỔ ONG (WEB APP)</h2>
+<div class="container">
+    <header>
+        <h1>🔥 Bếp Than Tổ Ong — Quản Lý Dây Chuyền</h1>
+        <p>Hệ thống tự động tiếp sức 16 dòng đun & đồng bộ thời gian thực</p>
+    </header>
 
-    <!-- TRẠNG THÁI VẬN HÀNH -->
-    <div class="card">
-        <div class="card-title">📊 TRẠNG THÁI VẬN HÀNH</div>
-        <div class="status-box">
-            <div>Thời gian đã qua: <span id="lbl_tg_da_qua" style="color: var(--accent-blue); font-weight: bold;">0 phút</span></div>
-            <div>Tuổi thọ viên than: <span id="lbl_tien_trinh">0%</span></div>
-            <div class="status-highlight" id="lbl_canh_bao">📌 Chưa nhóm bếp</div>
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <span id="lblVienThan" style="font-weight: bold; color: var(--warning);">🔥 VIÊN THAN SỐ: #1</span>
+            <button class="btn-primary" onclick="triggerNewStove()"><i class="fas fa-fire"></i> Sang Viên Mới</button>
+        </div>
+        <div class="toolbar-group">
+            <button class="btn-dark" onclick="exportJSON()"><i class="fas fa-download"></i> Xuất JSON</button>
+            <button class="btn-dark" onclick="importJSON()"><i class="fas fa-upload"></i> Nhập JSON</button>
+            <button class="btn-success" onclick="saveAll()"><i class="fas fa-save"></i> Lưu Ngay</button>
         </div>
     </div>
 
-    <!-- QUẢN LÝ NHÓM THAN -->
-    <div class="card">
-        <div class="card-title">🔥 QUẢN LÝ NHÓM THAN</div>
-        <label>Giờ bắt đầu nhóm (nhập giờ hh:mm):</label>
-        <input type="time" id="inp_gio_nhom" onchange="tinhThoiGianBapNhom()">
-        <button class="btn-success" onclick="nhomThanMoi()">🔥 BẮT ĐẦU NHÓM THAN MỚI</button>
-        <button class="btn-danger" onclick="ketThucThan()">⛽ KẾT THÚC VIÊN THAN</button>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(1)">🔥 16 Dòng Đun Chi Tiết</button>
+        <button class="tab-btn" onclick="switchTab(2)">📊 Tổng Hợp & Dự Kiến</button>
     </div>
 
-    <!-- BẢNG 1: ĐUN TO (10 Ô) -->
-    <div class="card">
-        <div class="card-title" style="color: var(--accent-orange);">🔥 BẢNG ĐUN TO (10 ẤM / LẦN ĐUN)</div>
-        <div class="remind-text">📌 Nhắc nhở: 22 phút mở to khi nhóm than mới | 96 phút đun to là tàn than.</div>
-        <div class="grid-10" id="grid_dun_to">
-            <!-- 10 ô nhập -->
+    <!-- TAB 1 -->
+    <div id="tab1" class="tab-content active">
+        <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-style: italic; color: var(--text-muted); font-size: 14px;">Mẹo: Nhập giờ bắt đầu dòng 1, các dòng dưới sẽ tự động tiếp sức theo thời gian dự kiến.</span>
+            <button class="btn-warning" onclick="recalculateAll()"><i class="fas fa-sync-alt"></i> Làm Mới Chuỗi</button>
         </div>
-        <div class="summary-text" id="lbl_tong_dun_to">Tổng thời gian đun to: 0 phút</div>
+        <div id="rowsContainer"></div>
     </div>
 
-    <!-- BẢNG 2: ĐUN NHỎ (10 Ô) -->
-    <div class="card">
-        <div class="card-title" style="color: var(--accent-blue);">💧 BẢNG ĐUN NHỎ (10 ẤM - TỔNG 780 PHÚT)</div>
-        <div class="remind-text">📌 Định mức: 195 phút / 1 ấm đun nhỏ.</div>
-        <div class="grid-10" id="grid_dun_nho">
-            <!-- 10 ô nhập -->
-        </div>
-        <div class="summary-text" id="lbl_tong_dun_nho">Tổng thời gian đun nhỏ: 0 phút</div>
-    </div>
-
-    <!-- BẢNG 3: TỔNG HỢP (10 Ô) -->
-    <div class="card">
-        <div class="card-title" style="color: var(--accent-green);">⚡ BẢNG TỔNG HỢP (10 Ô - ĐỊNH MỨC 480 PHÚT)</div>
-        <div class="remind-text">📌 Phép tính tổng hợp giữa thời gian đun to và đun nhỏ.</div>
-        <div class="grid-10" id="grid_tong_hop">
-            <!-- 10 ô nhập -->
-        </div>
-        <div class="summary-text" id="lbl_tong_hop">Tổng cộng bảng tổng hợp: 0 / 480 phút</div>
-    </div>
-
-    <!-- LỊCH SỬ -->
-    <div class="card">
-        <div class="card-title">📋 LỊCH SỬ HOẠT ĐỘNG</div>
-        <div class="history-list" id="div_lich_su">
-            <i>Chưa có dữ liệu lịch sử.</i>
+    <!-- TAB 2 -->
+    <div id="tab2" class="tab-content">
+        <div class="clock-big" id="realtimeClock">00:00:00</div>
+        
+        <div class="summary-card">
+            <h3>📊 Thống Kê & Giới Hạn Tàn Than</h3>
+            <div class="stat-line">
+                <span>Mức giới hạn chuẩn duy nhất:</span>
+                <strong id="sumLimit" style="color: var(--warning);">780.0 phút</strong>
+            </div>
+            <div class="stat-line">
+                <span>Tổng thời gian đã chạy (16 dòng):</span>
+                <strong id="sumElapsed" style="color: var(--success);">0.0 phút</strong>
+            </div>
+            <div class="stat-line">
+                <span>Số phút còn lại của viên than:</span>
+                <strong id="sumRemaining" style="color: var(--accent);">780.0 phút</strong>
+            </div>
+            <div class="stat-line" style="border: none;">
+                <span>⏰ Giờ dự kiến tàn than:</span>
+                <strong id="sumEndTime" style="color: #bb86fc;">--:--:--</strong>
+            </div>
         </div>
     </div>
+</div>
 
-    <script>
-        let cauHinh = {
-            phut_nhom: 22,
-            vong_doi_to: 96,
-            vong_doi_nho: 780,
-            dinh_muc_nho_am: 195,
-            tong_hop_max: 480
+<script>
+    const SO_LUONG_O = 16;
+    let appData = loadData();
+
+    function defaultData() {
+        let d = {
+            vi_tri_vien_than: 1,
+            lich_su_than: [],
+            gio_bat_dau_1: "05:30"
         };
-
-        let trangThai = {
-            vien_stt: 0,
-            bat_dau_nhom: null
-        };
-
-        let dsLichSu = [];
-
-        // Khởi tạo 10 ô cho các bảng
-        function khoiTaoBang() {
-            taoOInput('grid_dun_to', 'to');
-            taoOInput('grid_dun_nho', 'nho');
-            taoOInput('grid_tong_hop', 'th');
+        for (let i = 1; i <= SO_LUONG_O; i++) {
+            d[`ten_viec_${i}`] = `Việc #${i}`;
+            d[`che_do_${i}`] = "Đun nhỏ";
+            d[`phut_du_kien_${i}`] = 10.0;
+            d[`phut_nhap_${i}`] = 10.0;
+            d[`tep_txt_${i}`] = "";
+            d[`gio_bat_dau_${i}`] = i === 1 ? "05:30" : "";
         }
+        return d;
+    }
 
-        function taoOInput(containerId, prefix) {
-            let container = document.getElementById(containerId);
-            container.innerHTML = '';
-            for (let i = 1; i <= 10; i++) {
-                let input = document.createElement('input');
-                input.type = 'number';
-                input.min = '0';
-                input.placeholder = `#${i}`;
-                input.id = `${prefix}_${i}`;
-                input.oninput = capNhatGiaoDien;
-                container.appendChild(input);
-            }
+    function loadData() {
+        let saved = localStorage.getItem("bep_than_data");
+        if (saved) {
+            try { return JSON.parse(saved); } catch(e) {}
         }
+        return defaultData();
+    }
 
-        function tinhThoiGianBapNhom() {
-            let gioNhap = document.getElementById("inp_gio_nhom").value;
-            if (!gioNhap) return 0;
+    function saveAll() {
+        gatherDataFromDOM();
+        localStorage.setItem("bep_than_data", JSON.stringify(appData));
+        alert("Đã lưu trạng thái thành công!");
+    }
 
-            let now = new Date();
-            let parts = gioNhap.split(":");
-            let batDau = new Date();
-            batDau.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
-
-            // Xử lý nếu giờ nhập lớn hơn giờ hiện tại (coi như từ ngày hôm qua)
-            if (batDau > now) {
-                batDau.setDate(batDau.getDate() - 1);
-            }
-
-            let phutDaQua = Math.floor((now - batDau) / 60000);
-            return phutDaQua >= 0 ? phutDaQua : 0;
+    function gatherDataFromDOM() {
+        for (let i = 1; i <= SO_LUONG_O; i++) {
+            let nameEl = document.getElementById(`ten_viec_${i}`);
+            let modeEl = document.getElementById(`che_do_${i}`);
+            let expEl = document.getElementById(`phut_du_kien_${i}`);
+            let linkEl = document.getElementById(`tep_txt_${i}`);
+            let startEl = document.getElementById(`gio_bat_dau_${i}`);
+            if (nameEl) appData[`ten_viec_${i}`] = nameEl.value;
+            if (modeEl) appData[`che_do_${i}`] = modeEl.value;
+            if (expEl) appData[`phut_du_kien_${i}`] = parseFloat(expEl.value) || 0;
+            if (linkEl) appData[`tep_txt_${i}`] = linkEl.value;
+            if (startEl) appData[`gio_bat_dau_${i}`] = startEl.value;
         }
+    }
 
-        function nhomThanMoi() {
-            let gioNhap = document.getElementById("inp_gio_nhom").value;
-            let now = new Date();
-            
-            if (gioNhap) {
-                let parts = gioNhap.split(":");
-                now.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
-                if (now > new Date()) {
-                    now.setDate(now.getDate() - 1);
+    function switchTab(tabIndex) {
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx + 1 === tabIndex);
+        });
+        document.querySelectorAll('.tab-content').forEach((content, idx) => {
+            content.classList.toggle('active', idx + 1 === tabIndex);
+        });
+    }
+
+    function renderRows() {
+        let container = document.getElementById('rowsContainer');
+        container.innerHTML = '';
+        for (let i = 1; i <= SO_LUONG_O; i++) {
+            let html = `
+                <div class="row-item" id="row_${i}">
+                    <div class="row-index">#${i < 10 ? '0' + i : i}</div>
+                    <div>
+                        <input type="text" id="ten_viec_${i}" value="${appData[`ten_viec_${i}`] || 'Việc #' + i}" placeholder="Tên việc">
+                    </div>
+                    <div>
+                        <select id="che_do_${i}" onchange="recalculateAll()">
+                            <option value="Đun nhỏ" ${appData[`che_do_${i}`] === 'Đun nhỏ' ? 'selected' : ''}>Đun nhỏ</option>
+                            <option value="Đun to" ${appData[`che_do_${i}`] === 'Đun to' ? 'selected' : ''}>Đun to</option>
+                        </select>
+                    </div>
+                    <div>
+                        <input type="number" step="0.5" id="phut_du_kien_${i}" value="${appData[`phut_du_kien_${i}`] || 10}" placeholder="Phút" onchange="recalculateAll()">
+                    </div>
+                    <div>
+                        <input type="text" id="gio_bat_dau_${i}" value="${appData[`gio_bat_dau_${i}`] || ''}" placeholder="HH:MM" onchange="recalculateAll()">
+                    </div>
+                    <div>
+                        <input type="text" id="tep_txt_${i}" value="${appData[`tep_txt_${i}`] || ''}" placeholder="Link / Tệp">
+                    </div>
+                    <div style="display: flex; gap: 4px; align-items: center;">
+                        <div class="timer-display" id="timer_${i}">00:00:00</div>
+                        <button class="btn-primary" title="Phát Link/Media" onclick="playMedia(${i})"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        }
+        document.getElementById('lblVienThan').innerText = `🔥 VIÊN THAN SỐ: #${appData.vi_tri_vien_than || 1}`;
+    }
+
+    function getLimitMinutes() {
+        let hasTo = false, hasNho = false;
+        for (let i = 1; i <= SO_LUONG_O; i++) {
+            let mode = document.getElementById(`che_do_${i}`)?.value || appData[`che_do_${i}`];
+            if (mode === "Đun to") hasTo = true;
+            if (mode === "Đun nhỏ") hasNho = true;
+        }
+        if (hasTo && hasNho) return 480.0;
+        if (hasTo && !hasNho) return 96.0;
+        return 780.0;
+    }
+
+    function parseTime(timeStr) {
+        if (!timeStr || !timeStr.includes(':')) return null;
+        let parts = timeStr.split(':');
+        let h = parseInt(parts[0]), m = parseInt(parts[1]);
+        if (isNaN(h) || isNaN(m)) return null;
+        let now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+    }
+
+    function formatTime(dateObj) {
+        let h = String(dateObj.getHours()).padStart(2, '0');
+        let m = String(dateObj.getMinutes()).padStart(2, '0');
+        let s = String(dateObj.getSeconds()).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+    }
+
+    function recalculateAll() {
+        gatherDataFromDOM();
+        let firstStartStr = appData['gio_bat_dau_1'] || "05:30";
+        let currentDt = parseTime(firstStartStr);
+        if (!currentDt) return;
+
+        for (let i = 1; i <= SO_LUONG_O; i++) {
+            let timeStr = formatTime(currentDt).substring(0, 5);
+            appData[`gio_bat_dau_${i}`] = timeStr;
+            let el = document.getElementById(`gio_bat_dau_${i}`);
+            if (el) el.value = timeStr;
+
+            let mins = parseFloat(appData[`phut_du_kien_${i}`]) || 10;
+            currentDt = new Date(currentDt.getTime() + mins * 60000);
+        }
+        saveToStorageSilently();
+    }
+
+    function saveToStorageSilently() {
+        gatherDataFromDOM();
+        localStorage.setItem("bep_than_data", JSON.stringify(appData));
+    }
+
+    function playMedia(i) {
+        let link = document.getElementById(`tep_txt_${i}`)?.value.trim();
+        if (!link) {
+            alert("Vui lòng nhập đường dẫn Link hoặc tệp cho dòng này!");
+            return;
+        }
+        window.open(link, '_blank');
+    }
+
+    function triggerNewStove() {
+        if (!confirm("Bạn có chắc chắn muốn kết thúc viên than này và chuyển sang viên mới?")) return;
+        appData.vi_tri_vien_than = (appData.vi_tri_vien_than || 1) + 1;
+        saveAll();
+        renderRows();
+    }
+
+    function exportJSON() {
+        gatherDataFromDOM();
+        let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+        let dlAnchor = document.createElement('a');
+        dlAnchor.setAttribute("href", dataStr);
+        dlAnchor.setAttribute("download", "bep_than_backup.json");
+        document.body.appendChild(dlAnchor);
+        dlAnchor.click();
+        dlAnchor.remove();
+    }
+
+    function importJSON() {
+        let input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.json';
+        input.onchange = e => {
+            let file = e.target.files[0];
+            let reader = new FileReader();
+            reader.onload = event => {
+                try {
+                    appData = JSON.parse(event.target.result);
+                    localStorage.setItem("bep_than_data", JSON.stringify(appData));
+                    renderRows();
+                    alert("Nhập dữ liệu thành công!");
+                } catch(err) {
+                    alert("Tệp JSON không hợp lệ!");
                 }
-            } else {
-                let hh = String(now.getHours()).padStart(2, '0');
-                let mm = String(now.getMinutes()).padStart(2, '0');
-                document.getElementById("inp_gio_nhom").value = `${hh}:${mm}`;
-            }
+            };
+            reader.readAsText(file);
+        };
+        input.click();
+    }
 
-            trangThai.vien_stt += 1;
-            trangThai.bat_dau_nhom = now;
+    // Vòng lặp cập nhật thời gian thực mỗi giây
+    setInterval(() => {
+        let now = new Date();
+        document.getElementById('realtimeClock').innerText = formatTime(now);
 
-            dsLichSu.unshift(`🔥 Viên mới #${trangThai.vien_stt} nhóm lúc ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`);
-            capNhatGiaoDien();
-        }
+        let totalElapsedSeconds = 0;
+        let limitMins = getLimitMinutes();
 
-        function ketThucThan() {
-            if (trangThai.vien_stt === 0) {
-                alert("Bếp đang trống, chưa có viên than nào được nhóm!");
-                return;
-            }
+        for (let i = 1; i <= SO_LUONG_O; i++) {
+            let startStr = document.getElementById(`gio_bat_dau_${i}`)?.value || appData[`gio_bat_dau_${i}`];
+            let startDt = parseTime(startStr);
+            let timerEl = document.getElementById(`timer_${i}`);
             
-            dsLichSu.unshift(`⛽ Kết thúc viên #${trangThai.vien_stt}`);
-            trangThai.vien_stt = 0;
-            trangThai.bat_dau_nhom = null;
-            document.getElementById("inp_gio_nhom").value = "";
-            capNhatGiaoDien();
+            if (!startDt) {
+                if (timerEl) timerEl.innerText = "00:00:00";
+                continue;
+            }
+
+            let diffSec = (now.getTime() - startDt.getTime()) / 1000;
+            let expMins = parseFloat(document.getElementById(`phut_du_kien_${i}`)?.value) || 10;
+            let maxSec = expMins * 60;
+
+            if (diffSec < 0) diffSec = 0;
+            if (diffSec > maxSec) diffSec = maxSec;
+
+            totalElapsedSeconds += diffSec;
+
+            if (timerEl) {
+                let h = Math.floor(diffSec / 3600);
+                let m = Math.floor((diffSec % 3600) / 60);
+                let s = Math.floor(diffSec % 60);
+                timerEl.innerText = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            }
         }
 
-        function tinhTongGrid(prefix) {
-            let tong = 0;
-            for (let i = 1; i <= 10; i++) {
-                let val = parseFloat(document.getElementById(`${prefix}_${i}`).value) || 0;
-                tong += val;
-            }
-            return tong;
+        let totalElapsedMins = totalElapsedSeconds / 60;
+        let remainingMins = Math.max(0, limitMins - totalElapsedMins);
+
+        document.getElementById('sumLimit').innerText = `${limitMins.toFixed(1)} phút`;
+        document.getElementById('sumElapsed').innerText = `${totalElapsedMins.toFixed(1)} phút`;
+        document.getElementById('sumRemaining').innerText = `${remainingMins.toFixed(1)} phút`;
+
+        let firstStartStr = document.getElementById('gio_bat_dau_1')?.value || "05:30";
+        let firstDt = parseTime(firstStartStr);
+        if (firstDt) {
+            let endDt = new Date(firstDt.getTime() + limitMins * 60000);
+            document.getElementById('sumEndTime').innerText = `${formatTime(endDt)} — ${endDt.toLocaleDateString('vi-VN')}`;
         }
+    }, 1000);
 
-        function capNhatGiaoDien() {
-            // Tính tổng thời gian các bảng
-            let tongTo = tinhTongGrid('to');
-            let tongNho = tinhTongGrid('nho');
-            let tongTH = tinhTongGrid('th');
+    window.onload = function() {
+        renderRows();
+        recalculateAll();
+    };
+</script>
 
-            document.getElementById("lbl_tong_dun_to").innerText = `Tổng thời gian đun to: ${tongTo} phút`;
-            document.getElementById("lbl_tong_dun_nho").innerText = `Tổng thời gian đun nhỏ: ${tongNho} / 780 phút (${(tongNho / cauHinh.dinh_muc_nho_am).toFixed(1)} ấm)`;
-            document.getElementById("lbl_tong_hop").innerText = `Tổng cộng bảng tổng hợp: ${tongTH} / ${cauHinh.tong_hop_max} phút`;
-
-            // Lịch sử
-            let htmlLS = "";
-            for (let item of dsLichSu) {
-                htmlLS += `<div class="history-item">${item}</div>`;
-            }
-            document.getElementById("div_lich_su").innerHTML = htmlLS || "<i>Chưa có dữ liệu lịch sử.</i>";
-
-            // Kiểm tra trạng thái giờ nhóm
-            let phutDaQua = tinhThoiGianBapNhom();
-            document.getElementById("lbl_tg_da_qua").innerText = `${phutDaQua} phút`;
-
-            if (!trangThai.bat_dau_nhom && !document.getElementById("inp_gio_nhom").value) {
-                document.getElementById("lbl_canh_bao").innerText = "📌 Bếp chưa nhóm";
-                document.getElementById("lbl_tien_trinh").innerText = "0%";
-                return;
-            }
-
-            // Tiến trình dùng than dựa trên đun to và nhỏ
-            let pctTo = (tongTo / cauHinh.vong_doi_to) * 100;
-            let pctNho = (tongNho / cauHinh.vong_doi_nho) * 100;
-            let tongTienTrinh = (pctTo + pctNho).toFixed(1);
-
-            document.getElementById("lbl_tien_trinh").innerText = `${tongTienTrinh}%`;
-
-            // Cảnh báo thời gian
-            let canhBaoText = "";
-
-            if (phutDaQua < cauHinh.phut_nhom) {
-                let conLai = cauHinh.phut_nhom - phutDaQua;
-                canhBaoText = `🔥 Nhắc nhở: Đang mở to nhóm than (Còn ${conLai} phút nữa đủ 22 phút).`;
-            } else if (tongTo >= cauHinh.vong_doi_to || tongTienTrinh >= 100) {
-                canhBaoText = "🚨 HẾT THỜI GIAN ĐUN! Đã đạt 96 phút đun to (Tàn thân). Cần thay viên mới!";
-            } else if (tongTienTrinh >= 85) {
-                canhBaoText = "⚠️ CẢNH BÁO: Than sắp tàn (Đã sử dụng trên 85% công suất).";
-            } else {
-                canhBaoText = `✅ Bếp đang vận hành ổn định (Đã qua ${phutDaQua} phút).`;
-            }
-
-            document.getElementById("lbl_canh_bao").innerText = canhBaoText;
-        }
-
-        // Tự động khởi tạo và cập nhật định kỳ
-        khoiTaoBang();
-        setInterval(capNhatGiaoDien, 5000);
-    </script>
 </body>
 </html>
